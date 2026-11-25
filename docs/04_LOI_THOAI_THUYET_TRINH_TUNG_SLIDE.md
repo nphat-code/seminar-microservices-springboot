@@ -41,7 +41,7 @@
 > 
 > Trong mô hình này, toàn bộ các thành phần từ giao diện, xử lý nghiệp vụ đến truy xuất cơ sở dữ liệu đều được đóng gói chung trong một khối ứng dụng duy nhất (thường là một file `WAR` hoặc `JAR`).  
 > 
-> Với các dự án quy mô nhỏ, Monolith mang lại lợi thế phát triển nhanh và triển khai đơn giản. Tuy nhiên, khi hệ thống phát triển lớn hơn và có nhiều đội ngũ cùng tham gia, mô hình này bắt đầu gặp phải mấy vấn đề lớn:  
+> Với các dự án quy mô nhỏ, Monolith mang lại lợi thế phát triển nhanh và triển khai đơn giản. Tuy nhiên, khi hệ thống phát triển lớn hơn và có nhiều đội ngũ cùng tham gia, mô hình này bắt đầu gặp phải một số hạn chế khá là rõ rệt:  
 > 
 > - Đầu tiên là **vấn đề triển khai** — mỗi thay đổi, dù là nhỏ nhất ở một tính năng phụ, cũng đòi hỏi phải biên dịch, kiểm thử và triển khai lại toàn bộ khối ứng dụng. Điều này làm tăng thời gian phát hành và tiềm ẩn rủi ro cho toàn hệ thống.  
 > - Thứ hai là **việc mở rộng tài nguyên** — khi chỉ một tính năng cụ thể gặp tải cao như chức năng tra cứu sản phẩm, hệ thống không thể mở rộng riêng cho chức năng đó mà bắt buộc phải nhân bản toàn bộ ứng dụng, gây lãng phí tài nguyên máy chủ.  
@@ -87,7 +87,7 @@
 > **🗣️ LỜI THOẠI:**  
 > "Và để dễ hình dung hơn, đây là sơ đồ kiến trúc tổng thể của một hệ thống Spring Microservices:  
 > 
-> - Ở lớp ngoài cùng, các yêu cầu từ phía người dùng đều đi qua **Spring Cloud Gateway**. Gateway đóng vai trò là điểm tiếp nhận duy nhất, chịu trách nhiệm xác thực, kiểm soát lưu lượng và định tuyến yêu cầu vào đúng service nội bộ.  
+> - Ở lớp ngoài cùng, các request từ phía người dùng đều đi qua **Spring Cloud Gateway**. Gateway đóng vai trò là điểm tiếp nhận duy nhất, chịu trách nhiệm xác thực, kiểm soát lưu lượng và định tuyến request vào đúng service nội bộ.  
 > - Ở lớp nghiệp vụ, các service như **Product Service**, **Order Service** hoạt động độc lập với cơ sở dữ liệu riêng. Khi cần trao đổi dữ liệu, các service sử dụng **OpenFeign** kết hợp với **Resilience4j Circuit Breaker** để duy trì tính ổn định.  
 > - Ở lớp quản trị hệ thống, **Eureka Server** đảm nhận vai trò quản lý danh bạ service động, giúp các thành phần tự động nhận diện địa chỉ mạng của nhau.  
 > 
@@ -122,11 +122,11 @@
 > 
 > Gateway giải quyết các yêu cầu kiến trúc trọng yếu sau:  
 > - Thứ nhất là **bảo mật mạng nội bộ** — Gateway giấu kín cấu trúc mạng bên trong và chỉ mở duy nhất một cổng ra bên ngoài.  
-> - Thứ hai là **Authentication tập trung** — toàn bộ việc kiểm tra tính hợp lệ của JWT Token được xử lý ngay tại Gateway trước khi chuyển tiếp yêu cầu vào các service bên trong.  
+> - Thứ hai là **Authentication tập trung** — toàn bộ việc kiểm tra tính hợp lệ của JWT Token được xử lý ngay tại Gateway trước khi chuyển tiếp request vào các service bên trong.  
 > - Thứ ba là **Rate Limiter** — giúp giới hạn tần suất gọi API nhằm chống spam và bảo vệ các service phía sau trước lưu lượng tăng đột biến.  
 > - Và cuối cùng là **Dynamic Routing** — dựa vào đường dẫn URL như `/api/products` hoặc `/api/orders` để chuyển tiếp chính xác đến service đích tương ứng.  
 > 
-> Về mặt hiệu năng, Spring Cloud Gateway được xây dựng trên nền tảng **Spring WebFlux** theo mô hình **Non-blocking Reactive I/O**. Khác với mô hình Blocking I/O truyền thống (mỗi kết nối chiếm dụng một thread), mô hình này sử dụng ít tài nguyên hơn và có khả năng xử lý đồng thời số lượng lớn yêu cầu."
+> Về mặt hiệu năng, Spring Cloud Gateway được xây dựng trên nền tảng **Spring WebFlux** theo mô hình **Non-blocking Reactive I/O**. Khác với mô hình Blocking I/O truyền thống (mỗi kết nối chiếm dụng một thread), mô hình này sử dụng ít tài nguyên hơn và có khả năng xử lý đồng thời số lượng lớn request."
 
 ---
 
@@ -141,9 +141,9 @@
 > Tuy nhiên, trong môi trường Microservices, các sự cố mạng hoặc việc một service phản hồi chậm có thể làm tắc nghẽn luồng xử lý của service gọi, dẫn đến nguy cơ **sập dây chuyền**.  
 > 
 > Để kiểm soát rủi ro này, chúng ta tích hợp **Resilience4j Circuit Breaker**, hoạt động theo 3 trạng thái ngắt mạch:  
-> - Ở trạng thái **CLOSED**, mọi thứ diễn ra bình thường và các yêu cầu được chuyển tiếp thông suốt.  
-> - Khi tỉ lệ lỗi vượt quá ngưỡng cho phép, ví dụ trên 50%, mạch tự động chuyển sang trạng thái **OPEN** để ngắt kết nối. Lúc này, mọi yêu cầu mới được chuyển hướng ngay lập tức đến hàm dự phòng **Fallback** mà không gửi qua mạng, giúp service đích có thời gian phục hồi và tránh tắc nghẽn tài nguyên.  
-> - Sau một khoảng thời gian chờ, mạch chuyển sang trạng thái **HALF-OPEN** và cho phép một số lượng nhỏ yêu cầu thử nghiệm đi qua. Nếu thành công, mạch quay về trạng thái CLOSED; còn nếu vẫn phát sinh lỗi, mạch tiếp tục duy trì trạng thái OPEN.  
+> - Ở trạng thái **CLOSED**, mọi thứ diễn ra bình thường và các request được chuyển tiếp thông suốt.  
+> - Khi tỉ lệ lỗi vượt quá ngưỡng cho phép, ví dụ trên 50%, mạch tự động chuyển sang trạng thái **OPEN** để ngắt kết nối. Lúc này, mọi request mới được chuyển hướng ngay lập tức đến hàm dự phòng **Fallback** mà không gửi qua mạng, giúp service đích có thời gian phục hồi và tránh tắc nghẽn tài nguyên.  
+> - Sau một khoảng thời gian chờ, mạch chuyển sang trạng thái **HALF-OPEN** và cho phép một số lượng nhỏ request thử nghiệm đi qua. Nếu thành công, mạch quay về trạng thái CLOSED; còn nếu vẫn phát sinh lỗi, mạch tiếp tục duy trì trạng thái OPEN.  
 > 
 > Cơ chế này đảm bảo tính sẵn sàng của toàn hệ thống khi có service thành phần gặp sự cố."
 
@@ -245,6 +245,6 @@ Nếu trên giao diện Eureka xuất hiện dòng cảnh báo màu đỏ, bạn
 ### ❓ Thầy hỏi: *"Circuit Breaker có những trạng thái nào và chuyển đổi ra sao?"*
 > **🗣️ Trả lời:**  
 > "Dạ thưa thầy, trong Resilience4j, Circuit Breaker quản lý theo 3 trạng thái chính:  
-> 1. Ở trạng thái **CLOSED**, mọi thứ hoạt động bình thường, các yêu cầu được chuyển tiếp thông suốt đến service đích và tỉ lệ lỗi được theo dõi liên tục trong một cửa sổ trượt.  
-> 2. Khi tỉ lệ lỗi vượt qua ngưỡng cấu hình, ví dụ trên 50%, mạch chuyển sang trạng thái **OPEN** — lúc này mọi yêu cầu mới đều bị chặn ngay lập tức và chuyển vào hàm Fallback để giảm tải cho service đích.  
-> 3. Và sau một khoảng thời gian chờ cấu hình trước, ví dụ 10 giây, mạch chuyển sang trạng thái **HALF-OPEN** để cho phép một số lượng nhỏ yêu cầu thử nghiệm đi qua. Nếu các yêu cầu này thành công, mạch tự động quay về trạng thái **CLOSED**; ngược lại nếu tiếp tục phát sinh lỗi, mạch quay lại trạng thái **OPEN** để duy trì cách ly ạ."
+> 1. Ở trạng thái **CLOSED**, mọi thứ hoạt động bình thường, các request được chuyển tiếp thông suốt đến service đích và tỉ lệ lỗi được theo dõi liên tục trong một cửa sổ trượt.  
+> 2. Khi tỉ lệ lỗi vượt qua ngưỡng cấu hình, ví dụ trên 50%, mạch chuyển sang trạng thái **OPEN** — lúc này mọi request mới đều bị chặn ngay lập tức và chuyển vào hàm Fallback để giảm tải cho service đích.  
+> 3. Và sau một khoảng thời gian chờ cấu hình trước, ví dụ 10 giây, mạch chuyển sang trạng thái **HALF-OPEN** để cho phép một số lượng nhỏ request thử nghiệm đi qua. Nếu các request này thành công, mạch tự động quay về trạng thái **CLOSED**; ngược lại nếu tiếp tục phát sinh lỗi, mạch quay lại trạng thái **OPEN** để duy trì cách ly ạ."
