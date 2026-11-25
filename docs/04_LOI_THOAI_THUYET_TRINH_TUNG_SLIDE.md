@@ -43,7 +43,7 @@
 > 
 > Với các dự án quy mô nhỏ, Monolith mang lại lợi thế phát triển nhanh và triển khai đơn giản. Tuy nhiên, khi hệ thống phát triển lớn hơn và có nhiều đội ngũ cùng tham gia, mô hình này bắt đầu gặp phải một số hạn chế khá là rõ rệt:  
 > 
-> - Đầu tiên là **vấn đề triển khai** — mỗi thay đổi, dù là nhỏ nhất ở một tính năng phụ, cũng đòi hỏi phải biên dịch, kiểm thử và triển khai lại toàn bộ khối ứng dụng. Điều này làm tăng thời gian phát hành và tiềm ẩn rủi ro cho toàn hệ thống.  
+> - Đầu tiên là **vấn đề triển khai** — mỗi thay đổi, dù là nhỏ nhất ở một tính năng phụ, cũng đòi hỏi phải biên dịch, kiểm thử và triển khai lại toàn bộ khối ứng dụng. Điều này làm tăng thời gian release và tiềm ẩn rủi ro cho toàn hệ thống.  
 > - Thứ hai là **việc mở rộng tài nguyên** — khi chỉ một tính năng cụ thể gặp tải cao như chức năng tra cứu sản phẩm, hệ thống không thể mở rộng riêng cho chức năng đó mà bắt buộc phải nhân bản toàn bộ ứng dụng, gây lãng phí tài nguyên máy chủ.  
 > - Và thứ ba là **rủi ro sự cố lan rộng** — do toàn bộ mã nguồn chạy chung một tiến trình, một lỗi phát sinh từ một module như rò rỉ bộ nhớ ở chức năng xuất báo cáo có thể làm sập cả ứng dụng và gián đoạn các service quan trọng khác.  
 > 
@@ -61,7 +61,7 @@
 > Như thầy và các bạn quan sát trên slide, mô hình này dựa trên 3 nguyên lý chính:  
 > 1. Nguyên lý đầu tiên là **🎯 Single Responsibility** — mỗi service chỉ tập trung làm tốt một phạm vi nghiệp vụ duy nhất. Ví dụ như trên sơ đồ, Order Service chỉ chuyên xử lý đơn hàng, còn Product Service chỉ chuyên quản lý dữ liệu sản phẩm.  
 > 2. Nguyên lý thứ hai là **🗄️ Database per Service** — mỗi service sở hữu hoàn toàn cơ sở dữ liệu riêng biệt, tuyệt đối không dùng chung database và mọi giao tiếp dữ liệu bắt buộc phải đi qua giao diện mạng chuẩn hóa như RESTful API.  
-> 3. Và nguyên lý thứ ba là **🚀 CI/CD độc lập** — nhờ tách biệt mã nguồn và tiến trình chạy, từng service có thể được nâng cấp, kiểm thử và phát hành lên môi trường thực tế chỉ trong vài phút mà không làm gián đoạn hay phụ thuộc vào các service còn lại.  
+> 3. Và nguyên lý thứ ba là **🚀 CI/CD độc lập** — nhờ tách biệt mã nguồn và tiến trình chạy, từng service có thể được nâng cấp, kiểm thử và release lên môi trường thực tế chỉ trong vài phút mà không làm gián đoạn hay phụ thuộc vào các service còn lại.  
 > 
 > Và để hiện thực hóa kiến trúc này trên nền tảng Java Enterprise, bộ đôi **Spring Boot và Spring Cloud** đang là lựa chọn hàng đầu hiện nay."
 
@@ -158,7 +158,7 @@
 > 
 > **Về mặt ưu điểm:**  
 > - Đầu tiên là **khả năng mở rộng linh hoạt** — thay vì phải nhân bản cả hệ thống lớn, mình chỉ cần scale riêng những service đang chịu tải cao, chẳng hạn như chỉ nhân bản thêm Product Service khi lượng người xem tăng mạnh, nhờ vậy tiết kiệm tối đa chi phí phần cứng.  
-> - Thứ hai là **triển khai độc lập** — các team có thể cập nhật và phát hành tính năng mới cho từng service riêng lẻ mà không lo ảnh hưởng đến các service còn lại.  
+> - Thứ hai là **triển khai độc lập** — các team có thể cập nhật và release tính năng mới cho từng service riêng lẻ mà không lo ảnh hưởng đến các service còn lại.  
 > - Điểm thứ ba rất quan trọng là **khả năng cô lập lỗi** — nếu một service phụ chẳng may gặp sự cố, lỗi đó sẽ được khoanh vùng lại chứ không làm sập toàn bộ hệ thống.  
 > - Và cuối cùng là **sự tự do về công nghệ** — tùy vào đặc thù bài toán, mỗi service có thể tự chọn phiên bản công nghệ hoặc hệ cơ sở dữ liệu tối ưu nhất cho riêng mình.  
 > 
