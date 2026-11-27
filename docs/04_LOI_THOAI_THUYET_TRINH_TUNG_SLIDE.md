@@ -154,7 +154,7 @@
 - **Cues:** Giữ góc nhìn kỹ thuật khách quan; vừa nói vừa chỉ tay đối sánh giữa 2 cột Ưu điểm (xanh) và Thách thức (đỏ) trên bảng slide.
 
 > **🗣️ LỜI THOẠI:**  
-> "Thực tế thì kiến trúc nào cũng có ưu điểm và nhược điểm của nó. Như trên slide thầy và các bạn có thể thấy:  
+> "Thực tế thì kiến trúc nào cũng có ưu điểm và nhược điểm của nó.  
 > 
 > **Về mặt ưu điểm:**  
 > - Đầu tiên là **khả năng mở rộng linh hoạt** — thay vì phải nhân bản cả hệ thống lớn, mình chỉ cần scale riêng những service đang chịu tải cao, chẳng hạn như chỉ nhân bản thêm Product Service khi lượng người xem tăng mạnh, nhờ vậy tiết kiệm tối đa chi phí phần cứng.  
