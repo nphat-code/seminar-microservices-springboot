@@ -154,7 +154,7 @@
 - **Cues:** Giữ góc nhìn kỹ thuật khách quan; vừa nói vừa chỉ tay đối sánh giữa 2 cột Ưu điểm (xanh) và Thách thức (đỏ) trên bảng slide.
 
 > **🗣️ LỜI THOẠI:**  
-> "Về mặt thực tiễn, trong kỹ thuật phần mềm không có kiến trúc nào là hoàn hảo tuyệt đối, mọi quyết định đều là **sự đánh đổi kiến trúc**. Như bảng đối sánh trên slide:  
+> "Thực tế thì kiến trúc nào cũng có mặt được và mặt hạn chế riêng. Như trên slide thầy và các bạn có thể thấy:  
 > 
 > **Về mặt ưu điểm:**  
 > - Đầu tiên là **khả năng mở rộng linh hoạt** — thay vì phải nhân bản cả hệ thống lớn, mình chỉ cần scale riêng những service đang chịu tải cao, chẳng hạn như chỉ nhân bản thêm Product Service khi lượng người xem tăng mạnh, nhờ vậy tiết kiệm tối đa chi phí phần cứng.  
