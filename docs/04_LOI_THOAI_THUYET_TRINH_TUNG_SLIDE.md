@@ -162,7 +162,7 @@
 > - Điểm thứ ba rất quan trọng là **khả năng cô lập lỗi** — nếu một service phụ chẳng may gặp sự cố, lỗi đó sẽ được khoanh vùng lại chứ không làm sập toàn bộ hệ thống.  
 > - Và cuối cùng là **sự tự do về công nghệ** — tùy vào đặc thù bài toán, mỗi service có thể tự chọn phiên bản công nghệ hoặc hệ cơ sở dữ liệu tối ưu nhất cho riêng mình.  
 > 
-> **Tuy nhiên, để đổi lấy những lợi thế trên, chúng ta phải chấp nhận 4 thách thức thực tế:**  
+> **Về nhược điểm:**  
 > - Thứ nhất là **độ trễ mạng** — việc giao tiếp giữa các service qua HTTP/REST chắc chắn sẽ có độ trễ lớn hơn so với gọi hàm nội bộ trong RAM.  
 > - Thứ hai là **tính nhất quán dữ liệu** — việc chia tách database làm mất đi giao dịch `@Transactional` ACID truyền thống, buộc chúng ta phải áp dụng các mô hình phân tán phức tạp hơn như Saga Pattern.  
 > - Thứ ba là **vận hành phức tạp** — hệ thống đòi hỏi hạ tầng container hóa cùng các giải pháp giám sát, theo dõi log phân tán như Actuator hay Distributed Tracing.  
